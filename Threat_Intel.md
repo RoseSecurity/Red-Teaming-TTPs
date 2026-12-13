@@ -152,7 +152,7 @@ rdap https://rdap.iana.org/domain/com
 curl -X GET "https://api.hunter.io/v2/email-finder?domain=reddit.com&first_name=Alexis&last_name=Ohanian&api_key=XXXXXXXXXXXXXXX"
 ```
 
-For manual email research, [UserSearch](https://usersearch.com/) combines email, username and phone lookups with premium data sources in one platform. Some username searches need no account; full access requires an account and premium data is paid. Use identifiers within the assessment scope and corroborate matches against the original sources.
+For manual email research, [UserSearch](https://usersearch.com/) is a starting point for reverse username searches across social, dating, gaming, and crypto platforms. Some username searches need no account, but full access requires an account.
 
 ## nrich IP Enumeration (T1595.002)
 
