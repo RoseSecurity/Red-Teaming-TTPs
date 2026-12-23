@@ -9,6 +9,7 @@
   - [SSM (T1021.007)](#ssm-t1021007)
   - [API Gateway (T1190)](#api-gateway-t1190)
   - [User Data (T1552)](#user-data-t1552)
+  - [Unique ID Prefixes (T1087.004)](#unique-id-prefixes-t1087004)
 - [GCP (T1087.004)](#gcp-t1087004)
 - [Cloud Subdomain Takeover (T1584.001)](#cloud-subdomain-takeover-t1584001)
 - [Kubernetes Secrets Harvesting (T1552.007)](#kubernetes-secrets-harvesting-t1552007)
@@ -364,6 +365,27 @@ aws ec2 describe-instance-attribute \
     | base64 --decode \
     | trufflehog stdin
 ```
+
+### Unique ID Prefixes (T1087.004)
+
+AWS prefixes unique identifiers with specific strings to indicate the type of IAM entity, credential, or related resource. These prefixes help distinguish between different AWS identifier types. Here are some common prefixes:
+
+| Prefix | Resource type |
+| --- | --- |
+| `ABIA` | AWS STS service bearer token |
+| `ACCA` | Context-specific credential |
+| `AGPA` | User group |
+| `AIDA` | IAM user |
+| `AIPA` | Amazon EC2 instance profile |
+| `AKIA` | Access key |
+| `ANPA` | Managed policy |
+| `ANVA` | Version in a managed policy |
+| `APKA` | Public key |
+| `AROA` | Role |
+| `ASCA` | Certificate |
+| `ASIA` | Temporary AWS STS access key ID; unique only in combination with the secret access key and session token |
+| `AWPA` | Workload identity provider (account-level) |
+| `AWPO` | Workload identity provider (organization-level) |
 
 ## GCP (T1087.004)
 
