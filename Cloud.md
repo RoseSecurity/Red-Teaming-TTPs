@@ -10,6 +10,7 @@
   - [API Gateway (T1190)](#api-gateway-t1190)
   - [User Data (T1552)](#user-data-t1552)
   - [Unique ID Prefixes (T1087.004)](#unique-id-prefixes-t1087004)
+  - [Public SSM Documents (T1580)](#public-ssm-documents-t1580)
 - [GCP (T1087.004)](#gcp-t1087004)
 - [Cloud Subdomain Takeover (T1584.001)](#cloud-subdomain-takeover-t1584001)
 - [Kubernetes Secrets Harvesting (T1552.007)](#kubernetes-secrets-harvesting-t1552007)
@@ -386,6 +387,18 @@ AWS prefixes unique identifiers with specific strings to indicate the type of IA
 | `ASIA` | Temporary AWS STS access key ID; unique only in combination with the secret access key and session token |
 | `AWPA` | Workload identity provider (account-level) |
 | `AWPO` | Workload identity provider (organization-level) |
+
+### Public SSM Documents (T1580)
+
+Public SSM documents can be enumerated using the following command. This will list all SSM documents owned by the authenticated user and check if they are shared publicly. This information can be useful for identifying potential misconfigurations or security risks.
+
+```sh
+for doc in $(aws ssm list-documents --filters Key=Owner,Values=Self --query "DocumentIdentifiers[*].Name" --output text); do
+  if aws ssm describe-document-permission --name "$doc" --permission-type Share --query "AccountIds" --output text | grep -qw "All"; then
+    echo "Public document: $doc"
+  fi
+done
+```
 
 ## GCP (T1087.004)
 
